@@ -60,7 +60,7 @@ Built with **Node.js**, **Express** and **Socket.IO**, with a 3D animated card U
 
 ```bash
 # 1. clone the repo
-git clone https://github.com/YOUR-USERNAME/finish-the-word.git
+git clone (https://github.com/nightmare-69/Finish-the-word.git)
 cd finish-the-word
 
 # 2. install dependencies
