@@ -5,277 +5,661 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Finish The Word</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
   </head>
   <body>
-    <div id="toast" hidden></div>
-    <div class="confetti" id="confetti"></div>
+    <!-- ambient backdrop -->
+    <div class="backdrop" id="backdrop" aria-hidden="true">
+      <div class="bg-orb o1"></div>
+      <div class="bg-orb o2"></div>
+      <div class="bg-orb o3"></div>
+      <div class="backdrop-grid"></div>
+      <div class="bg-rings">
+        <div class="bg-ring r1"></div>
+        <div class="bg-ring r2"></div>
+        <div class="bg-ring r3"></div>
+      </div>
+      <div class="bg-spot"></div>
+      <div class="bg-tile-layer far">
+        <span class="bg-tile t5">T</span>
+        <span class="bg-tile t6">S</span>
+        <span class="bg-tile t9">N</span>
+        <span class="bg-tile t10">O</span>
+      </div>
+      <div class="bg-tile-layer mid">
+        <span class="bg-tile t2 cyan">R</span>
+        <span class="bg-tile t4">E</span>
+        <span class="bg-tile t7 cyan">L</span>
+        <span class="bg-tile t8">K</span>
+      </div>
+      <div class="bg-tile-layer near">
+        <span class="bg-tile t1 accent">W</span>
+        <span class="bg-tile t3 accent">A</span>
+      </div>
+      <div class="bg-sparks">
+        <span class="s1"></span>
+        <span class="s2 c"></span>
+        <span class="s3"></span>
+        <span class="s4 c"></span>
+        <span class="s5 c"></span>
+        <span class="s6"></span>
+        <span class="s7 c"></span>
+        <span class="s8"></span>
+      </div>
+      <div class="bg-vignette"></div>
+      <div class="bg-urgency"></div>
+    </div>
+
+    <div id="toast" role="status" aria-live="polite" hidden></div>
+    <div class="confetti" id="confetti" aria-hidden="true"></div>
 
     <div class="scene">
       <div class="fit" id="fit">
-      <div class="float">
-        <div class="rectangle" id="card">
-
-          <!-- HOME -->
-          <div class="screen show" id="home">
-            <h1 class="title">Finish The Word</h1>
-            <div class="field">
-              <input type="text" id="name" placeholder=" " maxlength="16" autocomplete="off">
-              <label for="name">Enter your name</label>
+        <div class="float">
+          <div class="rectangle" id="card">
+            <div class="card-border-glow" aria-hidden="true"></div>
+            <div class="card-fx" aria-hidden="true">
+              <div class="card-pattern"></div>
+              <div class="card-inner-frame"></div>
+              <span class="card-corner tl"></span>
+              <span class="card-corner tr"></span>
+              <span class="card-corner bl"></span>
+              <span class="card-corner br"></span>
+              <div class="card-accent"></div>
+              <div class="card-glare"></div>
+              <div class="card-bottom-line"></div>
             </div>
-            <div class="buttons">
-              <button class="primary" id="createBtn">Create Room</button>
-              <button class="secondary" id="toJoinBtn">Join Room</button>
-            </div>
-            <p class="err" id="homeErr"></p>
-          </div>
 
-          <!-- JOIN -->
-          <div class="screen" id="join">
-            <h1 class="title">Join a Room</h1>
-            <div class="field">
-              <input type="text" id="codeInput" placeholder=" " maxlength="4" autocomplete="off" style="text-transform:uppercase">
-              <label for="codeInput">Room code</label>
-            </div>
-            <div class="buttons">
-              <button class="secondary" id="backBtn">Back</button>
-              <button class="primary" id="joinBtn">Join</button>
-            </div>
-            <p class="err" id="joinErr"></p>
-          </div>
-
-          <!-- LOBBY / WAITING ROOM -->
-          <div class="screen" id="lobby">
-            <p class="small">Room code</p>
-            <div class="code" id="lobbyCode"></div>
-            <ul class="players" id="lobbyPlayers"></ul>
-            <p class="small" id="lobbyHint"></p>
-            <div class="buttons">
-              <button class="secondary" id="leaveBtn">Leave</button>
-              <button class="primary" id="startBtn">Start</button>
-            </div>
-          </div>
-
-          <!-- GAME -->
-          <div class="screen" id="game">
-
-            <div id="playArea" class="screen show" style="animation:none;gap:20px">
-              <div class="ring" id="ring">
-                <svg viewBox="0 0 80 80"><circle class="bg" cx="40" cy="40" r="34"/><circle class="arc" id="arc" cx="40" cy="40" r="34"/></svg>
-                <span id="ringNum">14</span>
-              </div>
-              <div class="turn-info" id="turnInfo"></div>
-              <div class="letter-big" id="required"></div>
-              <div class="letters" id="letters"></div>
-
-              <div class="typearea" id="typeArea" hidden>
-                <div class="field">
-                  <input type="text" id="wordInput" placeholder=" " maxlength="30" autocomplete="off" autocapitalize="off" spellcheck="false">
-                  <label for="wordInput">Type your word</label>
-                  <div class="mirror" id="wordMirror" aria-hidden="true"></div>
+            <!-- HOME -->
+            <div class="screen show" id="home">
+              <div class="brand">
+                <div class="brand-tiles" aria-hidden="true">
+                  <span class="hl">W</span><span>O</span><span>R</span><span class="hl">D</span>
                 </div>
-                <div class="buttons"><button class="primary" id="sendBtn">Send</button></div>
+                <h1 class="title">Finish The Word</h1>
+                <p class="subtitle">Chain words from the last letters before time runs out.</p>
               </div>
-
-              <div class="live" id="liveTyping"></div>
-              <p class="err" id="gameErr"></p>
-            </div>
-
-            <ul class="players" id="gamePlayers"></ul>
-            <p class="small" id="specInfo"></p>
-
-            <div class="winbox" id="winBox" hidden>
-              <h2 class="title" id="winText"></h2>
+              <div class="field" id="nameField">
+                <input type="text" id="name" placeholder=" " maxlength="16" autocomplete="off">
+                <label for="name">Your display name</label>
+              </div>
               <div class="buttons">
-                <button class="secondary" id="leave2Btn">Leave</button>
-                <button class="primary" id="restartBtn">Restart match</button>
+                <button class="primary" id="createBtn">Create Room</button>
+                <button class="secondary" id="toJoinBtn">Join Room</button>
+              </div>
+              <p class="err" id="homeErr"></p>
+              <div class="rule-pills" aria-label="Game rules summary">
+                <span><i></i>14s turns</span>
+                <span><i></i>2 lives</span>
+                <span><i></i>2–12 players</span>
               </div>
             </div>
-          </div>
 
+            <!-- JOIN -->
+            <div class="screen" id="join">
+              <div class="brand">
+                <p class="eyebrow">Multiplayer</p>
+                <h1 class="title">Join a Room</h1>
+                <p class="subtitle">Enter the 4-letter code shared by the host.</p>
+              </div>
+              <div class="field code-field" id="codeField">
+                <input type="text" id="codeInput" placeholder=" " maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false">
+                <label for="codeInput">Room code</label>
+              </div>
+              <div class="buttons">
+                <button class="secondary" id="backBtn">Back</button>
+                <button class="primary" id="joinBtn">Join Room</button>
+              </div>
+              <p class="err" id="joinErr"></p>
+            </div>
+
+            <!-- LOBBY / WAITING ROOM -->
+            <div class="screen" id="lobby">
+              <div class="code-wrap">
+                <p class="eyebrow">Room code</p>
+                <button type="button" class="code-btn" id="copyCodeBtn" title="Click to copy room code">
+                  <span class="code" id="lobbyCode"></span>
+                  <span class="copy-badge" id="copyBadge" aria-hidden="true"></span>
+                </button>
+                <span class="copy-hint" id="copyHint">Tap code to copy &amp; invite friends</span>
+              </div>
+
+              <div class="roster-head">
+                <p class="eyebrow">Players</p>
+                <span class="count-pill" id="lobbyCount">0 / 12</span>
+              </div>
+              <ul class="players" id="lobbyPlayers"></ul>
+              <p class="small" id="lobbyHint"></p>
+              <div class="buttons">
+                <button class="secondary" id="leaveBtn">Leave</button>
+                <button class="primary" id="startBtn">Start Match</button>
+              </div>
+            </div>
+
+            <!-- GAME -->
+            <div class="screen" id="game">
+              <div id="playArea" class="screen show" style="animation:none">
+                <div class="hud">
+                  <div class="hud-left">
+                    <div class="round-pill">Round <strong id="roundNum">0</strong></div>
+                    <span class="chain-badge" id="chainBadge">1-letter chain</span>
+                  </div>
+
+                  <div class="ring" id="ring">
+                    <svg viewBox="0 0 80 80" aria-hidden="true">
+                      <circle class="bg" cx="40" cy="40" r="34"/>
+                      <circle class="arc" id="arc" cx="40" cy="40" r="34"/>
+                    </svg>
+                    <span id="ringNum">14</span>
+                  </div>
+
+                  <div class="hud-right">
+                    <button type="button" class="icon-btn danger" id="leavePlayBtn" title="Leave room" aria-label="Leave room">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                        <polyline points="16 17 21 12 16 7"/>
+                        <line x1="21" y1="12" x2="9" y2="12"/>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="turn-info" id="turnInfo"></div>
+
+                <div class="chain-stage">
+                  <div class="last-word-pill" id="lastWordPill" hidden>
+                    <span class="lw-label">Last</span>
+                    <span class="lw-word" id="lastWordText"></span>
+                  </div>
+                  <div class="req-tiles" id="required"></div>
+                  <p class="prompt-hint" id="promptHint"></p>
+                </div>
+
+                <div class="letters" id="letters"></div>
+
+                <div class="typearea" id="typeArea" hidden>
+                  <div class="type-row">
+                    <div class="field" id="wordField">
+                      <input type="text" id="wordInput" placeholder=" " maxlength="30" autocomplete="off" autocapitalize="off" spellcheck="false">
+                      <label for="wordInput" id="wordLabel">Your word</label>
+                      <div class="mirror" id="wordMirror" aria-hidden="true"></div>
+                    </div>
+                    <button class="primary send-btn" id="sendBtn">Send</button>
+                  </div>
+                </div>
+
+                <div class="live" id="liveTyping"></div>
+                <p class="err" id="gameErr"></p>
+              </div>
+
+              <ul class="players compact" id="gamePlayers"></ul>
+              <p class="spec-pill" id="specInfo"></p>
+
+              <div class="winbox" id="winBox" hidden>
+                <div class="trophy-wrap" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/>
+                    <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
+                    <path d="M4 22h16"/>
+                    <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/>
+                    <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/>
+                    <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
+                  </svg>
+                </div>
+                <p class="eyebrow">Victory</p>
+                <h2 class="title" id="winText"></h2>
+                <div class="buttons">
+                  <button class="secondary" id="leave2Btn">Leave</button>
+                  <button class="primary restart-btn" id="restartBtn">
+                    <span id="restartLabel">Restart match</span>
+                    <span class="restart-progress" id="restartProgress" aria-hidden="true"></span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+          </div>
         </div>
-      </div>
       </div>
     </div>
 
     <script src="/socket.io/socket.io.js"></script>
     <script>
-      /* ================= 3D CARD (tilt + press) ================= */
-      const scene = document.querySelector('.scene');
-      const card = document.getElementById('card');
+      /* ================= ICONS ================= */
+      const ICONS = {
+        crown: '<svg class="crown-icon" viewBox="0 0 24 24" fill="currentColor" aria-label="Host"><path d="M3 18h18l-2-10-4.5 3.5L12 5 9.5 11.5 5 8l-2 10Zm1 2a1 1 0 0 0 1 1h14a1 1 0 1 0 0-2H5a1 1 0 0 0-1 1Z"/></svg>',
+        heart: (lost) => `<svg class="heart${lost ? ' lost' : ''}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`,
+        eye: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>',
+        copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+        check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>'
+      };
 
-      function tilt(e) {
+      /* ================= 3D CARD (smooth cursor follow + tilt + glare + press) ================= */
+      const card = document.getElementById('card');
+      const backdrop = document.getElementById('backdrop');
+
+      const target = { nx: 0, ny: 0, cx: window.innerWidth / 2, cy: window.innerHeight / 2 };
+      const cur    = { nx: 0, ny: 0, cx: window.innerWidth / 2, cy: window.innerHeight / 2 };
+      let rafId = 0;
+
+      function applyMotion() {
+        const w = window.innerWidth || 1;
+        const h = window.innerHeight || 1;
+        const k = 0.14;
+        cur.nx += (target.nx - cur.nx) * k;
+        cur.ny += (target.ny - cur.ny) * k;
+        cur.cx += (target.cx - cur.cx) * 0.2;
+        cur.cy += (target.cy - cur.cy) * 0.2;
+
+        // smooth cursor follow bounded cleanly inside the viewport
+        const maxTx = Math.min(200, Math.max(48, (w - card.offsetWidth) * 0.42));
+        const maxTy = Math.min(120, Math.max(36, (h - card.offsetHeight) * 0.36));
+        card.style.setProperty('--tx', (cur.nx * maxTx).toFixed(2) + 'px');
+        card.style.setProperty('--ty', (cur.ny * maxTy).toFixed(2) + 'px');
+        card.style.setProperty('--ry', (cur.nx * 14).toFixed(2) + 'deg');
+        card.style.setProperty('--rx', (-cur.ny * 14).toFixed(2) + 'deg');
+        card.style.setProperty('--sx', (-cur.nx * 28).toFixed(1) + 'px');
+        card.style.setProperty('--sy', (34 - cur.ny * 16).toFixed(1) + 'px');
+
+        // cursor-lit border halo & inner specular glare
         const r = card.getBoundingClientRect();
-        const x = (e.clientX - (r.left + r.width / 2)) / window.innerWidth;
-        const y = (e.clientY - (r.top + r.height / 2)) / window.innerHeight;
-        card.style.setProperty('--ry', (x * 30) + 'deg');
-        card.style.setProperty('--rx', (-y * 30) + 'deg');
+        card.style.setProperty('--gx', (cur.cx - r.left).toFixed(1) + 'px');
+        card.style.setProperty('--gy', (cur.cy - r.top).toFixed(1) + 'px');
+
+        // background spotlight & layered depth parallax
+        backdrop.style.setProperty('--px', cur.nx.toFixed(4));
+        backdrop.style.setProperty('--py', cur.ny.toFixed(4));
+        backdrop.style.setProperty('--mx', ((cur.cx / w) * 100).toFixed(2) + '%');
+        backdrop.style.setProperty('--my', ((cur.cy / h) * 100).toFixed(2) + '%');
+
+        const moving =
+          Math.abs(target.nx - cur.nx) > 0.001 ||
+          Math.abs(target.ny - cur.ny) > 0.001 ||
+          Math.abs(target.cx - cur.cx) > 0.3 ||
+          Math.abs(target.cy - cur.cy) > 0.3;
+        rafId = moving ? requestAnimationFrame(applyMotion) : 0;
       }
-      function reset() {
-        card.style.setProperty('--ry', '0deg');
-        card.style.setProperty('--rx', '0deg');
+
+      function kickMotion() {
+        if (!rafId) rafId = requestAnimationFrame(applyMotion);
       }
-      scene.addEventListener('pointermove', tilt);
-      scene.addEventListener('pointerdown', tilt);
-      scene.addEventListener('pointerup', reset);
-      scene.addEventListener('pointercancel', reset);
-      scene.addEventListener('pointerleave', reset);
+
+      function onPointerMove(e) {
+        if (e.pointerType === 'touch') return;
+        document.body.classList.add('has-pointer');
+        target.nx = Math.max(-1, Math.min(1, (e.clientX / (window.innerWidth || 1)) * 2 - 1));
+        target.ny = Math.max(-1, Math.min(1, (e.clientY / (window.innerHeight || 1)) * 2 - 1));
+        target.cx = e.clientX;
+        target.cy = e.clientY;
+        kickMotion();
+      }
+      window.addEventListener('pointermove', onPointerMove, { passive: true });
+      document.addEventListener('pointerleave', () => {
+        document.body.classList.remove('has-pointer');
+        target.nx = 0;
+        target.ny = 0;
+        target.cx = window.innerWidth / 2;
+        target.cy = window.innerHeight / 2;
+        kickMotion();
+      });
+      window.addEventListener('resize', () => {
+        target.cx = Math.min(target.cx, window.innerWidth);
+        target.cy = Math.min(target.cy, window.innerHeight);
+        kickMotion();
+      });
 
       function press() { card.classList.remove('bounce'); card.classList.add('pressed'); }
       function release() {
         if (!card.classList.contains('pressed')) return;
         card.classList.remove('pressed'); card.classList.add('bounce');
-        setTimeout(() => card.classList.remove('bounce'), 500);
+        setTimeout(() => card.classList.remove('bounce'), 480);
       }
-      card.addEventListener('pointerdown', e => { if (e.target.tagName !== 'INPUT') press(); });
+      card.addEventListener('pointerdown', e => {
+        if (e.target.closest('button, input, label, .players')) return;
+        press();
+      });
       window.addEventListener('pointerup', release);
       window.addEventListener('pointercancel', release);
 
       /* ================= FIT TO SCREEN ================= */
-      // shrink the card if it is taller than the screen, so the page never scrolls
       function fitCard() {
-        const need = card.offsetHeight + 44;        // card + room for the float animation
+        const need = card.offsetHeight + 48;
         const have = window.innerHeight;
         let s = Math.min(1, have / need);
-        if (s < 0.55) { s = 1; document.body.classList.add('scroll'); }   // too small: allow normal scroll instead
+        if (s < 0.56) { s = 1; document.body.classList.add('scroll'); }
         else document.body.classList.remove('scroll');
         document.getElementById('fit').style.setProperty('--fit', s.toFixed(3));
       }
       new ResizeObserver(fitCard).observe(card);
       window.addEventListener('resize', fitCard);
 
+      /* ================= HELPERS ================= */
+      const $ = id => document.getElementById(id);
+      $('copyBadge').innerHTML = ICONS.copy;
+
+      function nameHue(name) {
+        let h = 0;
+        for (let i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) % 360;
+        return h;
+      }
+      function initials(name) {
+        return (name || '?').trim().slice(0, 1).toUpperCase();
+      }
+      function shakeEl(el) {
+        if (!el) return;
+        el.classList.remove('shake', 'invalid');
+        void el.offsetWidth;
+        el.classList.add('shake', 'invalid');
+      }
+      function clearInvalid(el) {
+        el && el.classList.remove('invalid');
+      }
+
       /* ================= GAME CLIENT ================= */
       const socket = io();
-      const $ = id => document.getElementById(id);
       const TURN_MS = 14000;
-      let S = null, offset = 0, current = 'home', lastState = null;
+      const RESTART_MS = 5000;
+      const MAX_PLAYERS = 12;
+      let S = null, offset = 0, current = 'home', lastState = null, lastTurnKey = '';
 
       function show(id) {
         if (id === current) return;
         current = id;
         document.querySelectorAll('#card > .screen').forEach(el => el.classList.toggle('show', el.id === id));
+        if (id !== 'game') {
+          card.classList.remove('urgent');
+          document.body.classList.remove('urgent');
+        }
       }
       function toast(t) {
-        const el = $('toast'); el.textContent = t; el.hidden = false;
-        clearTimeout(el._t); el._t = setTimeout(() => el.hidden = true, 2500);
+        const el = $('toast');
+        el.textContent = t;
+        el.classList.toggle('danger', /out of time|eliminated|connection lost/i.test(t));
+        el.hidden = false;
+        clearTimeout(el._t);
+        el._t = setTimeout(() => el.hidden = true, 2600);
       }
       function confetti() {
-        const box = $('confetti'), colors = ['#4cff2a', '#dfe6f5', '#ffd23f', '#ff4d5e', '#4db8ff'];
-        for (let i = 0; i < 70; i++) {
+        const box = $('confetti'), colors = ['#4cff2a', '#dfe6f5', '#ffd23f', '#ff4d5e', '#38bdf8'];
+        for (let i = 0; i < 80; i++) {
           const p = document.createElement('span');
           p.style.left = Math.random() * 100 + '%';
           p.style.background = colors[i % colors.length];
           p.style.animationDuration = 2 + Math.random() * 2.5 + 's';
-          p.style.animationDelay = Math.random() * 0.8 + 's';
+          p.style.animationDelay = Math.random() * 0.7 + 's';
           box.appendChild(p);
           setTimeout(() => p.remove(), 6000);
         }
       }
 
+      /* ----- copy room code ----- */
+      $('copyCodeBtn').onclick = async () => {
+        const code = $('lobbyCode').textContent;
+        if (!code) return;
+        try { await navigator.clipboard.writeText(code); } catch {
+          const ta = document.createElement('textarea'); ta.value = code;
+          document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+        }
+        $('copyCodeBtn').classList.add('copied');
+        $('copyBadge').innerHTML = ICONS.check;
+        $('copyHint').textContent = 'Copied to clipboard!';
+        clearTimeout($('copyCodeBtn')._t);
+        $('copyCodeBtn')._t = setTimeout(() => {
+          $('copyCodeBtn').classList.remove('copied');
+          $('copyBadge').innerHTML = ICONS.copy;
+          $('copyHint').textContent = 'Tap code to copy & invite friends';
+        }, 1800);
+      };
+
       /* ----- home / join ----- */
-      $('createBtn').onclick = () => socket.emit('createRoom', $('name').value, r => r.error && ($('homeErr').textContent = r.error));
+      $('name').addEventListener('input', () => { clearInvalid($('nameField')); $('homeErr').textContent = ''; });
+      $('codeInput').addEventListener('input', () => {
+        $('codeInput').value = $('codeInput').value.replace(/[^a-zA-Z]/g, '').toUpperCase().slice(0, 4);
+        clearInvalid($('codeField')); $('joinErr').textContent = '';
+      });
+      $('createBtn').onclick = () => socket.emit('createRoom', $('name').value, r => {
+        if (r.error) { $('homeErr').textContent = r.error; shakeEl($('nameField')); }
+      });
       $('toJoinBtn').onclick = () => {
-        if (!$('name').value.trim()) return $('homeErr').textContent = 'Enter your name first';
+        if (!$('name').value.trim()) {
+          $('homeErr').textContent = 'Enter your name first';
+          shakeEl($('nameField'));
+          $('name').focus();
+          return;
+        }
         $('homeErr').textContent = ''; show('join'); $('codeInput').focus();
       };
-      $('backBtn').onclick = () => { $('joinErr').textContent = ''; show('home'); };
-      $('joinBtn').onclick = () => socket.emit('joinRoom', { name: $('name').value, code: $('codeInput').value }, r => r.error && ($('joinErr').textContent = r.error));
+      $('backBtn').onclick = () => { $('joinErr').textContent = ''; clearInvalid($('codeField')); show('home'); };
+      $('joinBtn').onclick = () => socket.emit('joinRoom', { name: $('name').value, code: $('codeInput').value }, r => {
+        if (r.error) { $('joinErr').textContent = r.error; shakeEl($('codeField')); }
+      });
       $('codeInput').addEventListener('keydown', e => e.key === 'Enter' && $('joinBtn').click());
       $('name').addEventListener('keydown', e => e.key === 'Enter' && $('createBtn').click());
 
       /* ----- lobby / game buttons ----- */
-      function leave() { socket.emit('leaveRoom'); S = null; lastState = null; $('homeErr').textContent = ''; show('home'); }
-      $('leaveBtn').onclick = leave; $('leave2Btn').onclick = leave;
+      function leave() {
+        socket.emit('leaveRoom');
+        S = null; lastState = null; lastTurnKey = '';
+        $('wordInput').value = ''; syncMirror();
+        $('homeErr').textContent = '';
+        show('home');
+      }
+      $('leaveBtn').onclick = leave;
+      $('leave2Btn').onclick = leave;
+      $('leavePlayBtn').onclick = leave;
       $('startBtn').onclick = () => socket.emit('startGame');
       $('restartBtn').onclick = () => socket.emit('restart');
       $('sendBtn').onclick = sendWord;
       $('wordInput').addEventListener('keydown', e => e.key === 'Enter' && sendWord());
-      $('wordInput').addEventListener('input', () => { socket.emit('typing', $('wordInput').value); syncMirror(); });
+      $('wordInput').addEventListener('input', () => {
+        clearInvalid($('wordField'));
+        $('gameErr').textContent = '';
+        socket.emit('typing', $('wordInput').value);
+        syncMirror();
+      });
       function sendWord() {
-        const w = $('wordInput').value; if (!w) return;
+        const w = $('wordInput').value;
+        if (!w) return;
         socket.emit('submitWord', w, r => {
-          if (r.error) { $('gameErr').textContent = r.error; }
-          else { $('gameErr').textContent = ''; $('wordInput').value = ''; syncMirror(); }
+          if (r.error) {
+            $('gameErr').textContent = r.error;
+            shakeEl($('wordField'));
+          } else {
+            $('gameErr').textContent = '';
+            clearInvalid($('wordField'));
+            $('wordInput').value = '';
+            syncMirror();
+          }
         });
       }
 
       socket.on('toast', toast);
       socket.on('typing', t => { if (S) { S.typing = t; showTyping(); } });
       socket.on('state', s => { S = s; offset = s.serverNow - Date.now(); render(); });
-      socket.on('disconnect', () => { S = null; lastState = null; show('home'); toast('Connection lost'); });
+      socket.on('disconnect', () => { S = null; lastState = null; lastTurnKey = ''; show('home'); toast('Connection lost'); });
 
+      /* ----- player roster ----- */
       function playerList(el, st) {
         el.innerHTML = '';
         st.players.forEach(p => {
           const li = document.createElement('li');
           if (st.state !== 'lobby' && !p.alive) li.classList.add('out');
           if (p.id === st.currentId) li.classList.add('turn');
-          const n = document.createElement('span');
-          n.textContent = p.name + (p.id === st.you ? ' (you)' : '') + (p.id === st.hostId ? ' 👑' : '');
-          li.appendChild(n);
+
+          const left = document.createElement('span');
+          left.className = 'p-left';
+
+          const av = document.createElement('span');
+          av.className = 'avatar';
+          av.style.setProperty('--hue', nameHue(p.name));
+          av.textContent = initials(p.name);
+          left.appendChild(av);
+
+          const nm = document.createElement('span');
+          nm.className = 'p-name';
+          nm.textContent = p.name;
+          left.appendChild(nm);
+
+          if (p.id === st.you) {
+            const you = document.createElement('span');
+            you.className = 'tag-you';
+            you.textContent = 'You';
+            left.appendChild(you);
+          }
+          if (p.id === st.hostId) {
+            const cr = document.createElement('span');
+            cr.style.display = 'inline-flex';
+            cr.innerHTML = ICONS.crown;
+            left.appendChild(cr);
+          }
+          li.appendChild(left);
+
           if (st.state !== 'lobby') {
-            const l = document.createElement('span');
-            l.textContent = '❤️'.repeat(p.lives) + '🖤'.repeat(Math.max(0, 2 - p.lives));
-            li.appendChild(l);
+            const hearts = document.createElement('span');
+            hearts.className = 'hearts';
+            hearts.setAttribute('aria-label', `${p.lives} lives`);
+            hearts.innerHTML = ICONS.heart(p.lives < 1) + ICONS.heart(p.lives < 2);
+            li.appendChild(hearts);
           }
           el.appendChild(li);
         });
       }
 
-      // live typing display: every new letter pops in, existing letters stay still
-      let shownTyping = '';
+      /* ----- pop-in letter renderer with prefix highlight ----- */
+      function applyPrefixClasses(container, required) {
+        const req = (required || '').toUpperCase();
+        const kids = container.children;
+        for (let i = 0; i < kids.length; i++) {
+          const el = kids[i];
+          el.classList.remove('ok', 'bad');
+          if (req && i < req.length) {
+            el.classList.add(el.textContent === req[i] ? 'ok' : 'bad');
+          }
+        }
+      }
       function popLetter(w, ch) {
         const sp = document.createElement('span');
-        sp.className = 'ch pop'; sp.textContent = ch; w.appendChild(sp);
+        sp.className = 'ch pop';
+        sp.textContent = ch;
+        w.appendChild(sp);
       }
-      // keeps `w` showing text `t`; only newly added letters pop. returns the new text.
       function updatePop(w, prev, t) {
         if (t.startsWith(prev)) { for (let k = prev.length; k < t.length; k++) popLetter(w, t[k]); }
         else if (prev.startsWith(t)) { while (w.children.length > t.length) w.lastChild.remove(); }
         else { w.textContent = ''; for (const c of t) popLetter(w, c); }
         return t;
       }
-      // your own typing: same pop animation drawn over the (invisible-text) input
+
       let mirrorShown = '';
       function syncMirror() {
-        mirrorShown = updatePop($('wordMirror'), mirrorShown, $('wordInput').value.toUpperCase());
+        const box = $('wordMirror');
+        mirrorShown = updatePop(box, mirrorShown, $('wordInput').value.toUpperCase());
+        applyPrefixClasses(box, S && S.phase === 'type' ? S.required : '');
       }
+
+      let shownTyping = '';
       function showTyping() {
         const s = S, el = $('liveTyping');
         const cur = s.players.find(p => p.id === s.currentId);
-        if (s.state !== 'playing' || s.currentId === s.you || !cur) { el.textContent = ''; shownTyping = ''; return; }
-
-        let lab = el.querySelector('i'), w = el.querySelector('.word');
-        if (!lab || !w) {
-          el.textContent = '';
-          lab = document.createElement('i'); w = document.createElement('span'); w.className = 'word';
-          el.append(lab, w); shownTyping = '';
+        if (s.state !== 'playing' || s.currentId === s.you || !cur) {
+          el.textContent = ''; shownTyping = ''; return;
         }
+
+        let meta = el.querySelector('.live-meta'), w = el.querySelector('.word');
+        if (!meta || !w) {
+          el.textContent = '';
+          meta = document.createElement('div');
+          meta.className = 'live-meta';
+          const dot = document.createElement('span');
+          dot.className = 'live-dot';
+          const lab = document.createElement('span');
+          lab.className = 'live-label';
+          meta.append(dot, lab);
+          w = document.createElement('div');
+          w.className = 'word';
+          el.append(meta, w);
+          shownTyping = '';
+        }
+        meta.querySelector('.live-dot').style.setProperty('--hue', nameHue(cur.name));
         const picking = s.phase === 'pick';
-        lab.textContent = cur.name + (picking ? ' is choosing a letter...' : ' is typing:');
+        meta.querySelector('.live-label').textContent = cur.name + (picking ? ' is choosing a letter' : ' is typing');
         const t = picking ? '' : (s.typing || '').toUpperCase();
 
-        if (!t) {                                   // nothing typed yet
-          w.textContent = picking ? '' : '...'; w.dataset.idle = '1'; shownTyping = ''; return;
+        if (!t) {
+          if (w.dataset.idle !== '1') {
+            w.innerHTML = '<span class="typing-dots" aria-hidden="true"><i></i><i></i><i></i></span>';
+            w.dataset.idle = '1';
+            shownTyping = '';
+          }
+          return;
         }
         if (w.dataset.idle === '1') { w.textContent = ''; w.dataset.idle = ''; shownTyping = ''; }
 
-        shownTyping = updatePop(w, shownTyping, t);   // only new letters pop
+        shownTyping = updatePop(w, shownTyping, t);
+        applyPrefixClasses(w, s.required);
       }
 
+      /* ----- required letter tiles & last word ----- */
+      function renderRequired(s) {
+        const box = $('required');
+        const key = s.phase === 'pick' ? '?' : (s.required || '');
+        if (box.dataset.key === key) return;
+        box.dataset.key = key;
+        box.innerHTML = '';
+        if (!key) return;
+        if (s.phase === 'pick') {
+          const tile = document.createElement('span');
+          tile.className = 'req-tile pick';
+          tile.textContent = '?';
+          box.appendChild(tile);
+        } else {
+          for (const ch of key) {
+            const tile = document.createElement('span');
+            tile.className = 'req-tile';
+            tile.textContent = ch;
+            box.appendChild(tile);
+          }
+        }
+      }
+
+      function renderLastWord(s) {
+        const pill = $('lastWordPill');
+        if (!s.lastWord || s.state !== 'playing') { pill.hidden = true; return; }
+        pill.hidden = false;
+        const word = s.lastWord.toUpperCase();
+        const reqLen = Math.min((s.required || '').length, word.length);
+        const head = word.slice(0, word.length - reqLen);
+        const tail = word.slice(word.length - reqLen);
+        const txt = $('lastWordText');
+        txt.textContent = head;
+        if (tail) {
+          const mk = document.createElement('mark');
+          mk.textContent = tail;
+          txt.appendChild(mk);
+        }
+      }
+
+      /* ----- main render ----- */
       function render() {
         const s = S; if (!s) return;
-        const isHost = s.hostId === s.you, me = s.players.find(p => p.id === s.you);
+        const isHost = s.hostId === s.you;
+        const me = s.players.find(p => p.id === s.you);
 
         if (s.state === 'lobby') {
           show('lobby');
           $('lobbyCode').textContent = s.code;
+          $('lobbyCount').textContent = `${s.players.length} / ${MAX_PLAYERS}`;
           playerList($('lobbyPlayers'), s);
           $('startBtn').hidden = !isHost;
           $('startBtn').disabled = s.players.length < 2;
-          $('lobbyHint').textContent = s.players.length < 2 ? 'Waiting for more players...' : (isHost ? 'Ready! Press Start.' : 'Waiting for the host to start...');
-          lastState = 'lobby'; return;
+          $('lobbyHint').textContent = s.players.length < 2
+            ? 'Waiting for at least 1 more player to join...'
+            : (isHost ? 'Everyone is ready. Start whenever you like!' : 'Waiting for the host to start the match...');
+          lastState = 'lobby';
+          lastTurnKey = '';
+          return;
         }
 
         show('game');
@@ -283,51 +667,114 @@
         const playing = s.state === 'playing';
         const myTurn = playing && s.currentId === s.you;
         const cur = s.players.find(p => p.id === s.currentId);
+        const endingLen = 1 + Math.floor((s.round || 0) / 10);
 
         $('playArea').hidden = !playing;
-        $('turnInfo').textContent = !playing ? '' : myTurn ? 'YOUR TURN' : `${cur ? cur.name : ''}'s turn`;
+        $('roundNum').textContent = s.round || 0;
+        $('chainBadge').textContent = `${endingLen}-letter chain`;
+        $('chainBadge').classList.toggle('hard', endingLen >= 2);
+
+        $('turnInfo').textContent = !playing ? '' : myTurn ? 'Your turn' : `${cur ? cur.name : ''}'s turn`;
         $('turnInfo').classList.toggle('mine', myTurn);
-        $('required').textContent = !playing ? '' : (s.phase === 'pick' ? '?' : s.required);
+
+        renderLastWord(s);
+        renderRequired(s);
+
+        if (playing) {
+          if (s.phase === 'pick') {
+            $('promptHint').textContent = myTurn ? 'Pick a starting letter to kick off the match' : 'Waiting for first letter pick...';
+          } else {
+            $('promptHint').innerHTML = myTurn
+              ? `Type a word starting with <strong>${s.required}</strong>`
+              : `Next word must start with <strong>${s.required}</strong>`;
+          }
+        } else {
+          $('promptHint').textContent = '';
+        }
 
         $('letters').innerHTML = '';
-        if (myTurn && s.phase === 'pick') s.options.forEach(l => {
-          const b = document.createElement('button'); b.className = 'secondary'; b.textContent = l;
-          b.onclick = () => socket.emit('pickLetter', l); $('letters').appendChild(b);
-        });
+        if (myTurn && s.phase === 'pick' && s.options) {
+          s.options.forEach(l => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.textContent = l;
+            b.onclick = () => socket.emit('pickLetter', l);
+            $('letters').appendChild(b);
+          });
+        }
+
+        const turnKey = `${s.state}:${s.currentId}:${s.phase}:${s.round}:${s.deadline}`;
+        const turnChanged = turnKey !== lastTurnKey;
+        lastTurnKey = turnKey;
+
         const typing = myTurn && s.phase === 'type';
         $('typeArea').hidden = !typing;
-        if (typing) { $('wordInput').focus(); syncMirror(); }
+        if (typing) {
+          $('wordLabel').textContent = `Start with ${s.required}`;
+          if (turnChanged) {
+            $('wordInput').value = '';
+            mirrorShown = '';
+            $('wordMirror').textContent = '';
+            clearInvalid($('wordField'));
+          }
+          $('wordInput').focus();
+          syncMirror();
+        } else if (turnChanged) {
+          $('wordInput').value = '';
+          mirrorShown = '';
+          $('wordMirror').textContent = '';
+          clearInvalid($('wordField'));
+        }
         $('gameErr').textContent = '';
         showTyping();
 
-        $('specInfo').textContent = me && !me.alive && playing ? '👀 You are out — spectating' : '';
+        const spec = $('specInfo');
+        if (me && !me.alive && playing) {
+          spec.innerHTML = `${ICONS.eye} You're out — spectating live`;
+        } else {
+          spec.textContent = '';
+        }
 
         $('winBox').hidden = s.state !== 'ended';
         if (s.state === 'ended') {
+          card.classList.remove('urgent');
+          document.body.classList.remove('urgent');
           const w = s.players.find(p => p.id === s.winnerId);
-          $('winText').textContent = w ? `🏆 ${w.name} wins!` : 'Match over';
+          $('winText').textContent = w ? `${w.name} wins!` : 'Match over';
           $('restartBtn').hidden = !isHost;
           if (lastState !== 'ended') confetti();
         }
         lastState = s.state;
       }
 
-      /* timer ring + restart cooldown (display only - the server is the real authority) */
+      /* ----- timer ring + urgency + restart cooldown ----- */
       setInterval(() => {
         if (!S) return;
         const now = Date.now() + offset;
         if (S.state === 'playing' && S.deadline) {
-          const ms = Math.max(0, S.deadline - now), secs = Math.ceil(ms / 1000);
+          const ms = Math.max(0, S.deadline - now);
+          const secs = Math.ceil(ms / 1000);
           $('ringNum').textContent = secs;
           $('arc').style.strokeDashoffset = 213.6 * (1 - Math.min(1, ms / TURN_MS));
-          $('ring').classList.toggle('low', secs <= 5);
+          const isLow = secs <= 5;
+          const isWarn = !isLow && secs <= 8;
+          $('ring').classList.toggle('low', isLow);
+          $('ring').classList.toggle('warn', isWarn);
+          const showUrgent = isLow && S.currentId === S.you;
+          card.classList.toggle('urgent', showUrgent);
+          document.body.classList.toggle('urgent', showUrgent);
+        } else {
+          card.classList.remove('urgent');
+          document.body.classList.remove('urgent');
         }
         if (S.state === 'ended' && S.restartUnlockAt) {
-          const left = Math.max(0, Math.ceil((S.restartUnlockAt - now) / 1000));
+          const leftMs = Math.max(0, S.restartUnlockAt - now);
+          const left = Math.ceil(leftMs / 1000);
           $('restartBtn').disabled = left > 0;
-          $('restartBtn').textContent = left > 0 ? `Restart match (${left})` : 'Restart match';
+          $('restartLabel').textContent = left > 0 ? `Restart match (${left}s)` : 'Restart match';
+          $('restartProgress').style.width = left > 0 ? `${(1 - leftMs / RESTART_MS) * 100}%` : '0%';
         }
-      }, 100);
+      }, 80);
     </script>
   </body>
 </html>
